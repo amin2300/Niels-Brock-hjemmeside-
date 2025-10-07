@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Input til afsnit</title>
+</head>
+<body>
+  <input type="text" id="inputTekst">
+  <button onclick="visTekst()">Vis tekst</button>
+  <p id="output"></p>
+
+  <script>
+    function visTekst() {
+      let værdi = document.getElementById("inputTekst").value;
+      document.getElementById("output").innerText = værdi;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Min Hjemmeside</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5; /* Light gray background */
+      color: #222; /* Dark text for contrast */
+    }
+
+    /* Hovedmenu */
+    .navbar {
+      background: #e0e0e0; /* Lighter gray */
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar a {
+      float: left;
+      color: #333;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .navbar a.active {
+      background: #bdbdbd; /* Slightly darker gray for active */
+      color: #222;
+    }
+    .navbar a:hover {
+      background: #cccccc;
+      color: #222;
+    }
+
+    /* Indhold */
+    .container {
+      padding: 20px;
+      background: #fff; /* White for content */
+      color: #222;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 700px;
+      box-shadow: 0 2px 8px rgba(128,128,128,0.1);
+    }
+
+    /* Under-menu til JS øvelser */
+    nav.jsnav {
+      background: #e0e0e0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    nav.jsnav button {
+      background: #bdbdbd;
+      color: #222;
+      border: none;
+      margin: 2px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    nav.jsnav button:hover {
+      background: #cccccc;
+      color: #222;
+    }
+    .øvelse {
+      display: none;
+      padding: 15px;
+      background: #f5f5f5;
+      color: #222;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+    .øvelse.active {
+      display: block;
+    }
+    /* Tilbage til forsiden knap */
+    .back-btn {
+      display: block;
+      margin: 15px 0;
+      background: #bdbdbd;
+      color: #222;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background: #cccccc;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hovedmenu -->
+  <div class="navbar">
+    <a href="#forside">Forside</a>
+    <a href="#about">Om mig</a>
+    <a href="#applab">App Lab Projekt</a>
+    <a href="#nielsbrock">Niels Brock</a>
+    <a href="#jsoevelser">JS Øvelser</a>
+  </div>
+
+  <!-- Forside -->
+  <div id="forside" class="container">
+    <h1>Velkommen til min hjemmeside</h1>
+    <p>Her finder du information om mig, mit App Lab projekt og JavaScript øvelser.</p>
+  </div>
+
+  <!-- Om mig -->
+  <div id="about" class="container" style="display:none;">
+    <h1>Om mig</h1>
+    <p>jeg er meget flot til IT.</p>
+    <button class="back-btn" onclick="visForside()">Tilbage til forsiden</button>
+  </div>
+
+  <!-- App Lab -->
+  <div id="applab" class="container" style="display:none;">
+    <h1>Mit App Lab Projekt</h1>
+    <p>Her har jeg indlejret mit projekt fra 1.g:</p>
+    <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/KEMpEQyPItaId8qHaynbSmA0U8nydgHcTsDw4tr8y3Q/embed"></iframe>
+    <button class="back-btn" onclick="visForside()">Tilbage til forsiden</button>
+  </div>
+
+  <!-- Niels Brock -->
+  <div id="nielsbrock" class="container" style="display:none;">
+    <h1>Niels Brock</h1>
+    <p>Information om Niels Brock kan komme her.</p>
+    <button class="back-btn" onclick="visForside()">Tilbage til forsiden</button>
+  </div>
+
+  <!-- JS Øvelser -->
+  <div id="jsoevelser" class="container" style="display:none;">
+    <h1>JavaScript Øvelser</h1>
+    <nav class="jsnav">
+      <button onclick="visØvelse(1)">1. Skift tekst</button>
+      <button onclick="visØvelse(2)">2. Baggrundsfarve</button>
+      <button onclick="visØvelse(3)">3. Vis/Skjul</button>
+      <button onclick="visØvelse(4)">4. Tæller</button>
+      <button onclick="visØvelse(5)">5. Tegnoptælling</button>
+      <button onclick="visØvelse(6)">6. Input til afsnit</button>
+    </nav>
+    <!-- Øvelse 1 -->
+    <div id="øvelse1" class="øvelse active">
+      <h3>1. Skift tekst ved klik</h3>
+      <p id="afsnit1">Hej, jeg er den originale tekst!</p>
+      <button onclick="document.getElementById('afsnit1').innerText='Nu er teksten skiftet!'">Skift tekst</button>
+    </div>
+    <!-- Øvelse 2 -->
+    <div id="øvelse2" class="øvelse">
+      <h3>2. Skift baggrundsfarve</h3>
+      <button onclick="skiftFarve()">Skift baggrundsfarve</button>
+    </div>
+    <!-- Øvelse 3 -->
+    <div id="øvelse3" class="øvelse">
+      <h3>3. Vis/Skjul et element</h3>
+      <p id="tekst3">Jeg kan blive vist eller skjult.</p>
+      <button onclick="toggleTekst()">Vis/Skjul tekst</button>
+    </div>
+    <!-- Øvelse 4 -->
+    <div id="øvelse4" class="øvelse">
+      <h3>4. Simpel tæller</h3>
+      <p id="tæller">0</p>
+      <button onclick="tælOp()">+1</button>
+      <button onclick="tælNed()">-1</button>
+    </div>
+    <!-- Øvelse 5 -->
+    <div id="øvelse5" class="øvelse">
+      <h3>5. Live tegnoptælling</h3>
+      <input type="text" id="tekstfelt" oninput="optælTegn()">
+      <p>Antal tegn: <span id="antal">0</span></p>
+    </div>
+    <!-- Øvelse 6 -->
+    <div id="øvelse6" class="øvelse">
+      <h3>6. Vis tekst fra inputfelt</h3>
+      <input type="text" id="inputTekst">
+      <button onclick="visTekst()">Vis tekst</button>
+      <p id="output"></p>
+    </div>
+    <button class="back-btn" onclick="visForside()">Tilbage til forsiden</button>
+  </div>
+
+  <script>
+    // Skift mellem hovedmenu sektioner og highlight aktiv menu
+    const sider = document.querySelectorAll('.container');
+    const links = document.querySelectorAll('.navbar a');
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        sider.forEach(s => s.style.display = "none");
+        links.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.style.display = "block";
+      });
+    });
+
+    // Tilbage til forsiden funktion
+    function visForside() {
+      sider.forEach(s => s.style.display = "none");
+      document.getElementById("forside").style.display = "block";
+      links.forEach(a => a.classList.remove('active'));
+      links[0].classList.add('active');
+    }
+
+    // Skift mellem øvelser
+    function visØvelse(nr) {
+      let alle = document.querySelectorAll('.øvelse');
+      alle.forEach(div => div.classList.remove('active'));
+      document.getElementById("øvelse"+nr).classList.add('active');
+    }
+
+    // Øvelse 2
+    function skiftFarve() {
+      let randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+      document.body.style.backgroundColor = randomColor;
+    }
+
+    // Øvelse 3
+    function toggleTekst() {
+      let afsnit = document.getElementById("tekst3");
+      afsnit.style.display = afsnit.style.display === "none" ? "block" : "none";
+    }
+
+    // Øvelse 4
+    let count = 0;
+    function tælOp() {
+      count++;
+      document.getElementById("tæller").innerText = count;
+    }
+    function tælNed() {
+      count--;
+      document.getElementById("tæller").innerText = count;
+    }
+
+    // Øvelse 5
+    function optælTegn() {
+      let tekst = document.getElementById("tekstfelt").value;
+      document.getElementById("antal").innerText = tekst.length;
+    }
+
+    // Øvelse 6
+    function visTekst() {
+      let værdi = document.getElementById("inputTekst").value;
+      document.getElementById("output").innerText = værdi;
+    }
+  </script>
+</body>
+</html>

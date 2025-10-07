@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Vis/Skjul</title>
+</head>
+<body>
+  <p id="tekst">Jeg kan blive vist eller skjult.</p>
+  <button onclick="toggleTekst()">Vis/Skjul tekst</button>
+
+  <script>
+    function toggleTekst() {
+      let afsnit = document.getElementById("tekst");
+      if (afsnit.style.display === "none") {
+        afsnit.style.display = "block";
+      } else {
+        afsnit.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

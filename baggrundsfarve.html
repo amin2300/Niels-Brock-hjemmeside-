@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Baggrundsfarve</title>
+</head>
+<body>
+  <button onclick="skiftFarve()">Skift baggrundsfarve</button>
+
+  <script>
+    function skiftFarve() {
+      let randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+      document.body.style.backgroundColor = randomColor;
+    }
+  </script>
+</body>
+</html>

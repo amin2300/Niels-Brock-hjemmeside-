@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Tæller</title>
+</head>
+<body>
+  <p id="tæller">0</p>
+  <button onclick="tælOp()">+1</button>
+  <button onclick="tælNed()">-1</button>
+
+  <script>
+    let count = 0;
+    function tælOp() {
+      count++;
+      document.getElementById("tæller").innerText = count;
+    }
+    function tælNed() {
+      count--;
+      document.getElementById("tæller").innerText = count;
+    }
+  </script>
+</body>
+</html>

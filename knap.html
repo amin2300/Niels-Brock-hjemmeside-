@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Skift tekst</title>
+</head>
+<body>
+  <p id="mitAfsnit">Hej, jeg er den originale tekst!</p>
+  <button onclick="skiftTekst()">Skift tekst</button>
+
+  <script>
+    function skiftTekst() {
+      document.getElementById("mitAfsnit").innerText = "Nu er teksten skiftet!";
+    }
+  </script>
+</body>
+</html>

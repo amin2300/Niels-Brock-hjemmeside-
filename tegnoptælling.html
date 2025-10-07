@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Tegnoptælling</title>
+</head>
+<body>
+  <input type="text" id="tekstfelt" oninput="optælTegn()">
+  <p>Antal tegn: <span id="antal">0</span></p>
+
+  <script>
+    function optælTegn() {
+      let tekst = document.getElementById("tekstfelt").value;
+      document.getElementById("antal").innerText = tekst.length;
+    }
+  </script>
+</body>
+</html>
